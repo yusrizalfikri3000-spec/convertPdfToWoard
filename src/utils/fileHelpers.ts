@@ -14,12 +14,6 @@ export function stripExtension(filename: string): string {
   return filename.slice(0, lastDot);
 }
 
-export function getExtension(filename: string): string {
-  const lastDot = filename.lastIndexOf('.');
-  if (lastDot < 0) return '';
-  return filename.slice(lastDot + 1).toLowerCase();
-}
-
 export function parsePageRanges(rangeInput: string, totalPages: number): number[] {
   const cleaned = rangeInput.trim();
   if (!cleaned) {

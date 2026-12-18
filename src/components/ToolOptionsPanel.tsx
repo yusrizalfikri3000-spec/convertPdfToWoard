@@ -75,14 +75,14 @@ export function ToolOptionsPanel({
                 onChange('wordMode', e.target.value as ConverterOptionsState['wordMode'])
               }
             >
-              <option value="office-native">Office / Cloud Engine (Presisi 100% &amp; Mengalir — Rekomendasi)</option>
+              <option value="office-native">Microsoft Word Engine (Presisi 100% &amp; Mengalir — Rekomendasi)</option>
               <option value="layout">Mode Browser: Presisi &amp; Mengalir (Tabel &amp; Paragraf)</option>
               <option value="exact-frame">Mode Browser: Kunci Posisi 100% (Frame + Latar Grafis)</option>
               <option value="text">Mode Browser: Teks Sederhana (Paragraf Polos)</option>
               <option value="image">Halaman Utuh sebagai Gambar</option>
             </select>
             <span className="field-hint">
-              <strong>Office / Cloud Engine</strong> otomatis memakai Microsoft Word Engine (saat lokal) atau Cloud Engine <code>pdf2docx</code> (saat online) agar kop surat, logo, tabel bergaris, dan paragraf presisi penuh (otomatis fallback ke browser jika tidak terhubung).
+              <strong>Microsoft Word Engine</strong> memakai PDF Reflow bawaan Microsoft Word (aktif saat berjalan lewat <code>npm start</code> atau <code>npm run share</code>) agar kop surat, logo, tabel bergaris, dan paragraf presisi penuh.
             </span>
           </div>
           <div className="field">

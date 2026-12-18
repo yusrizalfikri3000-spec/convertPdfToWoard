@@ -1187,6 +1187,15 @@ select {
   color: var(--primary);
 }
 
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (max-width: 720px) {
   .topbar-inner {
     padding: 10px 16px;

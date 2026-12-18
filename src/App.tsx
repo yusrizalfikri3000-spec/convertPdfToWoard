@@ -8,8 +8,7 @@ import { ResultPanel } from './components/ResultPanel';
 import { renderToolIcon, ToolGrid } from './components/ToolGrid';
 import { DEFAULT_OPTIONS, ToolOptionsPanel } from './components/ToolOptionsPanel';
 import type { ConverterOptionsState } from './components/ToolOptionsPanel';
-import { getBackendStatus } from './converters/officeApi';
-import type { BackendEngineKind } from './converters/officeApi';
+import { checkOfficeBackend } from './converters/officeApi';
 import { getPdfPageCount } from './converters/pdfCore';
 import { runConversion } from './converters/runConversion';
 import { getToolById, suggestToolsForFile, TOOLS } from './toolsRegistry';
@@ -64,7 +63,7 @@ export function App() {
   const [suggestedTools, setSuggestedTools] = useState<ToolDefinition[] | null>(null);
   const [result, setResult] = useState<ConversionResult | null>(null);
   const [history, setHistory] = useState<HistoryItem[]>([]);
-  const [backendEngine, setBackendEngine] = useState<BackendEngineKind>(null);
+  const [officeEngineActive, setOfficeEngineActive] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     try {
       return localStorage.getItem('mudahsaja-theme') === 'dark' ? 'dark' : 'light';
@@ -83,7 +82,7 @@ export function App() {
   }, [theme]);
 
   useEffect(() => {
-    void getBackendStatus().then((s) => setBackendEngine(s.engine));
+    void checkOfficeBackend().then(setOfficeEngineActive);
   }, []);
 
   const workspaceRef = useRef<HTMLDivElement | null>(null);
@@ -250,7 +249,7 @@ export function App() {
       <Header
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
-        backendEngine={backendEngine}
+        officeEngineActive={officeEngineActive}
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
         onResetHome={() => {
@@ -299,11 +298,7 @@ export function App() {
             <span className="trust-item">
               <Cpu size={14} />
               <span>
-                {backendEngine === 'microsoft-office-com'
-                  ? 'Didukung Microsoft Office Engine'
-                  : backendEngine === 'cloud-pdf2docx'
-                  ? 'Didukung Cloud Engine (pdf2docx)'
-                  : 'Pemrosesan Lokal Cepat'}
+                {officeEngineActive ? 'Didukung Microsoft Office Engine' : 'Pemrosesan Lokal Cepat'}
               </span>
             </span>
             <span className="trust-item">

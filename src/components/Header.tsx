@@ -1,11 +1,10 @@
 import { FileStack, Moon, Search, ShieldCheck, Sun, X } from 'lucide-react';
-import type { BackendEngineKind } from '../converters/officeApi';
 
 interface HeaderProps {
   searchQuery: string;
   onSearchChange: (q: string) => void;
   onResetHome: () => void;
-  backendEngine?: BackendEngineKind;
+  officeEngineActive?: boolean;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
 }
@@ -14,23 +13,10 @@ export function Header({
   searchQuery,
   onSearchChange,
   onResetHome,
-  backendEngine = null,
+  officeEngineActive = false,
   theme,
   onToggleTheme,
 }: HeaderProps) {
-  const engineLabel =
-    backendEngine === 'microsoft-office-com'
-      ? 'Microsoft Office Engine Aktif'
-      : backendEngine === 'cloud-pdf2docx'
-      ? 'Cloud Engine Aktif (pdf2docx)'
-      : '100% Privat di Browser';
-
-  const engineTitle =
-    backendEngine === 'microsoft-office-com'
-      ? 'Terhubung ke Microsoft Office Engine lokal di komputer Anda (100% offline & privat)'
-      : backendEngine === 'cloud-pdf2docx'
-      ? 'Terhubung ke Cloud Engine Python pdf2docx + LibreOffice untuk konversi presisi tinggi'
-      : 'Semua file diproses di browser Anda, tidak diunggah ke server mana pun';
   return (
     <header className="topbar">
       <div className="topbar-inner">
@@ -70,13 +56,22 @@ export function Header({
             )}
           </div>
 
-          <div className="privacy-pill" title={engineTitle}>
-            {backendEngine ? (
+          <div
+            className="privacy-pill"
+            title={
+              officeEngineActive
+                ? 'Terhubung ke Microsoft Office Engine lokal di komputer Anda (100% privat)'
+                : 'Semua file diproses di browser Anda, tidak diunggah ke server mana pun'
+            }
+          >
+            {officeEngineActive ? (
               <span className="status-dot" aria-hidden="true" />
             ) : (
               <ShieldCheck size={15} />
             )}
-            <span>{engineLabel}</span>
+            <span>
+              {officeEngineActive ? 'Microsoft Office Engine Aktif' : '100% Privat di Browser'}
+            </span>
           </div>
 
           <button
