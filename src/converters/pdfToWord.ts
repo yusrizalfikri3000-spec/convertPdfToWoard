@@ -229,14 +229,18 @@ export async function convertPdfToWord(
         payloadBlob = new Blob([outBytes.slice().buffer], { type: 'application/pdf' });
       }
 
-      onProgress?.(45, 'Mengonversi PDF dengan Microsoft Word Engine (PDF Reflow)...');
-      const { blob } = await convertViaOfficeBackend('pdf-to-word', payloadBlob, file.name);
+      onProgress?.(45, 'Mengonversi PDF dengan Office / Cloud Engine...');
+      const { blob, engine } = await convertViaOfficeBackend('pdf-to-word', payloadBlob, file.name);
       onProgress?.(100, 'Selesai!');
+      const engineLabel =
+        engine === 'microsoft-office-com'
+          ? 'Microsoft Word Engine'
+          : 'Cloud Engine (pdf2docx)';
       return {
         blob,
         filename: `${stripExtension(file.name)}.docx`,
         mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-        summary: 'PDF berhasil dikonversi menggunakan Microsoft Word Engine (tata letak mengalir & presisi penuh).',
+        summary: `PDF berhasil dikonversi menggunakan ${engineLabel} (tata letak mengalir & presisi penuh).`,
       };
     }
 

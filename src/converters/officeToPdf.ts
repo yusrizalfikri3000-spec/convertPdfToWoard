@@ -134,16 +134,20 @@ export async function convertWordToPdf(
     throw new Error('Pilih file Microsoft Word berformat .docx atau .doc.');
   }
 
-  onProgress?.(12, 'Memeriksa Microsoft Word Engine lokal...');
+  onProgress?.(12, 'Memeriksa Office / Cloud Engine...');
   if (await checkOfficeBackend()) {
-    onProgress?.(45, 'Mengonversi Word ke PDF melalui Microsoft Word Engine...');
-    const { blob } = await convertViaOfficeBackend('word-to-pdf', file, file.name);
+    onProgress?.(45, 'Mengonversi Word ke PDF melalui Office / Cloud Engine...');
+    const { blob, engine } = await convertViaOfficeBackend('word-to-pdf', file, file.name);
     onProgress?.(100, 'Selesai!');
+    const engineLabel =
+      engine === 'microsoft-office-com'
+        ? 'Microsoft Word Engine'
+        : 'Cloud Engine (LibreOffice)';
     return {
       blob,
       filename: `${stripExtension(file.name)}.pdf`,
       mimeType: 'application/pdf',
-      summary: `Dokumen Word "${file.name}" berhasil dikonversi ke PDF via Microsoft Word Engine.`,
+      summary: `Dokumen Word "${file.name}" berhasil dikonversi ke PDF via ${engineLabel}.`,
     };
   }
 
@@ -180,16 +184,20 @@ export async function convertExcelToPdf(
   options: OfficeToPdfOptions,
   onProgress?: ProgressCallback
 ): Promise<ConversionResult> {
-  onProgress?.(12, 'Memeriksa Microsoft Excel Engine lokal...');
+  onProgress?.(12, 'Memeriksa Office / Cloud Engine...');
   if (await checkOfficeBackend()) {
-    onProgress?.(45, 'Mengonversi Excel ke PDF melalui Microsoft Excel Engine...');
-    const { blob } = await convertViaOfficeBackend('excel-to-pdf', file, file.name);
+    onProgress?.(45, 'Mengonversi Excel ke PDF melalui Office / Cloud Engine...');
+    const { blob, engine } = await convertViaOfficeBackend('excel-to-pdf', file, file.name);
     onProgress?.(100, 'Selesai!');
+    const engineLabel =
+      engine === 'microsoft-office-com'
+        ? 'Microsoft Excel Engine'
+        : 'Cloud Engine (LibreOffice)';
     return {
       blob,
       filename: `${stripExtension(file.name)}.pdf`,
       mimeType: 'application/pdf',
-      summary: `Spreadsheet "${file.name}" berhasil dikonversi ke PDF via Microsoft Excel Engine.`,
+      summary: `Spreadsheet "${file.name}" berhasil dikonversi ke PDF via ${engineLabel}.`,
     };
   }
 
