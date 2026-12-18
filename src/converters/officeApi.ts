@@ -1,6 +1,12 @@
 export type OfficeBackendMode = 'pdf-to-word' | 'word-to-pdf' | 'excel-to-pdf';
 
 export async function checkOfficeBackend(): Promise<boolean> {
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname;
+  if (host !== 'localhost' && host !== '127.0.0.1') {
+    return false;
+  }
+
   try {
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 1500);
