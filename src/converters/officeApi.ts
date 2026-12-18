@@ -16,24 +16,24 @@ export function resolveApiBaseUrl(): string | null {
   if (typeof window === 'undefined') return null;
 
   const host = window.location.hostname;
-  const isLocal = host === 'localhost' || host === '127.0.0.1';
 
-  // Local server always takes priority when running locally
-  if (isLocal) {
-    return '';
+  // Static GitHub Pages host has no built-in backend unless VITE_API_BASE_URL is configured
+  if (host.endsWith('.github.io')) {
+    const envUrl = normalizeUrl(import.meta.env.VITE_API_BASE_URL as string | undefined);
+    if (envUrl) return envUrl;
+
+    try {
+      const saved = normalizeUrl(localStorage.getItem('mudahsaja-api-url'));
+      if (saved) return saved;
+    } catch {
+      // ignore storage errors
+    }
+
+    return null;
   }
 
-  const envUrl = normalizeUrl(import.meta.env.VITE_API_BASE_URL as string | undefined);
-  if (envUrl) return envUrl;
-
-  try {
-    const saved = normalizeUrl(localStorage.getItem('mudahsaja-api-url'));
-    if (saved) return saved;
-  } catch {
-    // ignore storage errors
-  }
-
-  return null;
+  // Localhost, LAN IP, or Cloudflare Tunnel pointing directly to server/index.mjs
+  return '';
 }
 
 export async function getBackendStatus(): Promise<BackendStatus> {
